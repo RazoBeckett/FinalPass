@@ -88,11 +88,12 @@ async fn detect_drives() -> Result<Vec<Drive>, String> {
         for line in csv_str.lines().skip(2) { // Skip header lines
             let fields: Vec<&str> = line.split(',').collect();
             if fields.len() >= 4 {
-                if let (Some(device), Some(model), Some(size)) = (
+                let (device, model, size) = (
                     fields[1].trim(),
-                    fields[2].trim(), 
+                    fields[2].trim(),
                     fields[3].trim(),
-                ) {
+                );
+                {
                     if !device.is_empty() && !model.is_empty() {
                         drives.push(Drive {
                             device: device.to_string(),
